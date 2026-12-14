@@ -122,5 +122,20 @@ export default function(klona) {
 		assert.equal(output.getInt8(0), 4);
 	});
 
+	test('DataView with byteOffset/byteLength', () => {
+		const buffer = new ArrayBuffer(8);
+		const input = new DataView(buffer, 2, 4);
+		input.setInt8(0, 99);
+		const output = klona(input);
+
+		assert.equal(output.byteOffset, 2);
+		assert.equal(output.byteLength, 4);
+		assert.equal(output.buffer.byteLength, 8);
+		assert.equal(output.getInt8(0), 99);
+
+		output.setInt8(0, 7);
+		assert.equal(input.getInt8(0), 99);
+	});
+
 	test.run();
 }
