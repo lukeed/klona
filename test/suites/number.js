@@ -17,5 +17,19 @@ export default function (klona) {
 		assert.equal(output, 124);
 	});
 
+	Numbers('boxed', () => {
+		const input = new Number(123);
+		input.custom = { value: 123 };
+
+		const output = klona(input);
+
+		assert.notEqual(output, input);
+		assert.deepEqual(output, input);
+		assert.equal(output.valueOf(), 123);
+
+		output.custom.value = 456;
+		assert.equal(input.custom.value, 123);
+	});
+
 	Numbers.run();
 }
