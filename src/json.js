@@ -1,5 +1,5 @@
 export function klona(val) {
-	var k, out, tmp;
+	var k, out, tmp, str=Object.prototype.toString.call(val);
 
 	if (Array.isArray(val)) {
 		out = Array(k=val.length);
@@ -7,7 +7,7 @@ export function klona(val) {
 		return out;
 	}
 
-	if (Object.prototype.toString.call(val) === '[object Object]') {
+	if (str === '[object Object]') {
 		out = {}; // null
 		for (k in val) {
 			if (k === '__proto__') {
@@ -18,6 +18,16 @@ export function klona(val) {
 					writable: true,
 				});
 			} else {
+				out[k] = (tmp=val[k]) && typeof tmp === 'object' ? klona(tmp) : tmp;
+			}
+		}
+		return out;
+	}
+
+	if (typeof val === 'object' && (str === '[object String]' || str === '[object Number]' || str === '[object Boolean]')) {
+		out = new val.constructor(val.valueOf());
+		for (k in val) {
+			if (k !== '__proto__' && out[k] !== val[k]) {
 				out[k] = (tmp=val[k]) && typeof tmp === 'object' ? klona(tmp) : tmp;
 			}
 		}
