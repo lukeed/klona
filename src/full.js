@@ -24,6 +24,8 @@ export function klona(x) {
 		x.forEach(function (val, key) {
 			tmp.set(klona(key), klona(val));
 		});
+	} else if (str === '[object String]' || str === '[object Number]' || str === '[object Boolean]') {
+		tmp = new x.constructor(x.valueOf());
 	} else if (str === '[object Date]') {
 		tmp = new Date(+x);
 	} else if (str === '[object RegExp]') {

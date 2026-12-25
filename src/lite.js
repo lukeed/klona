@@ -37,6 +37,14 @@ export function klona(x) {
 		return tmp;
 	}
 
+	if (str === '[object String]' || str === '[object Number]' || str === '[object Boolean]') {
+		tmp = new x.constructor(x.valueOf());
+		for (k in x) {
+			if (k !== '__proto__' && tmp[k] !== x[k]) tmp[k] = klona(x[k]);
+		}
+		return tmp;
+	}
+
 	if (str === '[object Date]') {
 		return new Date(+x);
 	}
