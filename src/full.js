@@ -44,8 +44,21 @@ export function klona(x) {
 		}
 
 		for (i=0, list=Object.getOwnPropertyNames(x); i < list.length; i++) {
-			if (Object.hasOwnProperty.call(tmp, k=list[i]) && tmp[k] === x[k]) continue;
-			set(tmp, k, Object.getOwnPropertyDescriptor(x, k));
+			k = list[i];
+			var desc = Object.getOwnPropertyDescriptor(x, k);
+			if (Object.hasOwnProperty.call(tmp, k)) {
+				var existing = Object.getOwnPropertyDescriptor(tmp, k);
+				// Skip only when the clone already has the same descriptor;
+				// equal values can still differ in writable/enumerable/configurable
+				// (eg a non-writable array `length`).
+				if (existing.value === desc.value
+					&& existing.writable === desc.writable
+					&& existing.enumerable === desc.enumerable
+					&& existing.configurable === desc.configurable
+					&& existing.get === desc.get
+					&& existing.set === desc.set) continue;
+			}
+			set(tmp, k, desc);
 		}
 	}
 

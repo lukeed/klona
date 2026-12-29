@@ -74,5 +74,18 @@ export default function (klona) {
 		assert.deepEqual(output.bar, [1, 2, 3]);
 	});
 
+	Descriptors('non-writable array length', () => {
+		const input = [1, 2];
+		Object.defineProperty(input, 'length', { writable: false });
+
+		const output = klona(input);
+		assert.deepEqual(output, [1, 2]);
+		assert.equal(
+			Object.getOwnPropertyDescriptor(output, 'length').writable,
+			false
+		);
+		assert.throws(() => output.push(3), TypeError);
+	});
+
 	Descriptors.run();
 }
