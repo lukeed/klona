@@ -25,8 +25,12 @@ export function klona(val) {
 	}
 
 	if (typeof val === 'object' && (str === '[object String]' || str === '[object Number]' || str === '[object Boolean]')) {
-		out = new val.constructor(val.valueOf());
+		if (str === '[object String]') out = Object(String.prototype.valueOf.call(val));
+		else if (str === '[object Number]') out = Object(Number.prototype.valueOf.call(val));
+		else out = Object(Boolean.prototype.valueOf.call(val));
+		Object.setPrototypeOf(out, Object.getPrototypeOf(val));
 		for (k in val) {
+			if (str === '[object String]' && k < val.length) continue;
 			if (k !== '__proto__' && out[k] !== val[k]) {
 				out[k] = (tmp=val[k]) && typeof tmp === 'object' ? klona(tmp) : tmp;
 			}

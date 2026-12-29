@@ -31,5 +31,22 @@ export default function (klona) {
 		assert.equal(input.custom.value, 123);
 	});
 
+	Numbers('boxed :: subclass', () => {
+		class Cents extends Number {
+			constructor(dollars) { super(dollars * 100); }
+		}
+		const input = new Cents(2);
+		input.custom = { value: 123 };
+
+		const output = klona(input);
+
+		assert.notEqual(output, input);
+		assert.ok(output instanceof Cents);
+		assert.equal(output.valueOf(), 200);
+
+		output.custom.value = 456;
+		assert.equal(input.custom.value, 123);
+	});
+
 	Numbers.run();
 }

@@ -25,7 +25,10 @@ export function klona(x) {
 			tmp.set(klona(key), klona(val));
 		});
 	} else if (str === '[object String]' || str === '[object Number]' || str === '[object Boolean]') {
-		tmp = new x.constructor(x.valueOf());
+		if (str === '[object String]') tmp = Object(String.prototype.valueOf.call(x));
+		else if (str === '[object Number]') tmp = Object(Number.prototype.valueOf.call(x));
+		else tmp = Object(Boolean.prototype.valueOf.call(x));
+		Object.setPrototypeOf(tmp, Object.getPrototypeOf(x));
 	} else if (str === '[object Date]') {
 		tmp = new Date(+x);
 	} else if (str === '[object RegExp]') {

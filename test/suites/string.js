@@ -31,5 +31,22 @@ export default function (klona) {
 		assert.equal(input.custom.value, 123);
 	});
 
+	Strings('boxed :: subclass', () => {
+		class Tag extends String {
+			constructor(value) { super('#' + value); }
+		}
+		const input = new Tag('hi');
+		input.custom = { value: 123 };
+
+		const output = klona(input);
+
+		assert.notEqual(output, input);
+		assert.ok(output instanceof Tag);
+		assert.equal(output.valueOf(), '#hi');
+
+		output.custom.value = 456;
+		assert.equal(input.custom.value, 123);
+	});
+
 	Strings.run();
 }
